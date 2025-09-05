@@ -33,7 +33,7 @@ A simple, interactive, and user-friendly stopwatch web application built with **
 
 ## Screenshots
 
-![Screenshot of SkillCraft Stopwatch](screenshot.png)
+![Screenshot of SkillCraft Stopwatch]
 
 ## Future Enhancements
 Include **milliseconds** for more precise timing.
