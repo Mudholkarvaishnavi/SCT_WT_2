@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillCraft Stopwatch</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen font-sans">
+  <div class="bg-white shadow-md rounded-xl p-6 w-80 text-center">
+    <h1 class="text-xl font-bold text-indigo-600 mb-4">⏱ SkillCraft Stopwatch</h1>
+    <div id="display" class="text-3xl font-mono mb-4">00:00:00</div>
+    <div class="flex justify-center gap-2 mb-4">
+      <button id="startStopBtn" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded">Start</button>
+      <button id="resetBtn" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded">Reset</button>
+      <button id="lapBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded">Lap</button>
+    </div>
+    <ul id="laps" class="text-sm text-gray-600 space-y-1 max-h-28 overflow-y-auto"></ul>
+  </div>
+
+  <script>
+    let [h, m, s] = [0, 0, 0], timer, running = false;
+    const display = document.getElementById("display"), laps = document.getElementById("laps"), btn = document.getElementById("startStopBtn");
+
+    function update() {
+      display.textContent = `${String(h).padStart(2,0)}:${String(m).padStart(2,0)}:${String(s).padStart(2,0)}`;
+    }
+
+    function startStop() {
+      if (!running) {
+        timer = setInterval(() => { if (++s==60) {s=0; if(++m==60){m=0; h++;}} update(); }, 1000);
+        btn.textContent = "Pause"; running = true;
+      } else { clearInterval(timer); btn.textContent = "Start"; running = false; }
+    }
+
+    function reset() { clearInterval(timer); [h,m,s]=[0,0,0]; update(); btn.textContent="Start"; running=false; laps.innerHTML=""; }
+    function lap() { if(running){ let li=document.createElement("li"); li.textContent=display.textContent; laps.appendChild(li);} }
+
+    document.getElementById("startStopBtn").onclick=startStop;
+    document.getElementById("resetBtn").onclick=reset;
+    document.getElementById("lapBtn").onclick=lap;
+    update();
+  </script>
+</body>
+</html>
+
